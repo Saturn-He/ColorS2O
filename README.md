@@ -59,7 +59,7 @@ The loader pairs files in sorted order and stops with an error if two paired nam
 
 ![Anchor sampling](assets/anchor_sampling.png)
 
-*Anchor sampling. SAM 2 extracts candidate regions from the optical image. A candidate dot is accepted only if it lies inside one region, passes the colour-dominance check and is far enough from the other accepted dots in the same region; accepted dots are filled with representative colours until the coverage target is reached. The lower panel shows the manual dot annotation that the sampler is designed to approximate.*
+*Anchor sampling. SAM 2 extracts candidate regions from the optical image. A candidate dot is accepted only if it lies inside one region, passes the colour-dominance check and is far enough from the other accepted dots in the same region; accepted dots are filled with representative colours until the coverage target is reached. The lower panel illustrates how an operator could provide the same input format; it is not an evaluated annotation protocol.*
 
 Run the generator on the optical images of each split:
 
