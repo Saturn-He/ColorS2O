@@ -138,8 +138,11 @@ class Denoiser(nn.Module):
                 lambda_ab = self._lambda_color1(
                     t_flat, self.lambda_ab_max, self.lambda_ab_t0, self.lambda_ab_alpha
                 )
-            x_lab = rgb_to_lab(x_pred.clamp(0.0, 1.0))
-            opt_lab = rgb_to_lab(opt_img.clamp(0.0, 1.0))
+            # Images are in [-1, 1]; rgb_to_lab expects RGB in [0, 1].
+            x_rgb01 = ((x_pred.float() + 1.0) / 2.0).clamp(0.0, 1.0)
+            opt_rgb01 = ((opt_img.float() + 1.0) / 2.0).clamp(0.0, 1.0)
+            x_lab = rgb_to_lab(x_rgb01)
+            opt_lab = rgb_to_lab(opt_rgb01)
             ab_loss = torch.abs(x_lab[:, 1:, ...] - opt_lab[:, 1:, ...]).mean(dim=(1, 2, 3))
             loss = loss + epoch_lambda * self._apply_sample_weights(ab_loss, lambda_ab, "lambda_ab")
 
